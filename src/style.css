@@ -564,41 +564,6 @@ body {
     linear-gradient(transparent 33.25%, var(--line) 33.25% 33.4%, transparent 33.4% 66.6%, var(--line) 66.6% 66.75%, transparent 66.75%);
 }
 
-/* ---------- shutter ---------- */
-
-.shutter {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  pointer-events: none;
-  opacity: 0;
-}
-
-.shutter.is-firing {
-  animation: shutter 0.5s ease-out;
-}
-
-@keyframes shutter {
-  0% {
-    opacity: 1;
-    background: #000;
-  }
-  18% {
-    opacity: 1;
-    background: #000;
-  }
-  19% {
-    opacity: 0.55;
-    background: #fff8e8;
-  }
-  100% {
-    opacity: 0;
-    background: #fff8e8;
-  }
-}
-
 @keyframes blink {
   50% {
     opacity: 0.15;

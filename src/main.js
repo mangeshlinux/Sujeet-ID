@@ -4,9 +4,10 @@ const rig = document.querySelector('.rig');
 const pendant = document.querySelector('.pendant');
 const card = document.querySelector('.card');
 const sheen = document.querySelector('.card__sheen');
+const front = document.querySelector('.card__face--front');
+const back = document.querySelector('.card__face--back');
 const lens = document.querySelector('.lens');
 const lensRing = document.querySelector('.lens__ring');
-const shutter = document.querySelector('.shutter');
 const timecode = document.querySelector('.finder__time');
 
 const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -26,14 +27,6 @@ let drag = null;
 function spring(s, target, stiffness, damping, dt) {
   s.v += ((target - s.a) * stiffness - s.v * damping) * dt;
   s.a += s.v * dt;
-}
-
-// one photo: shutter blink and flash
-function takePhoto() {
-  if (still) return;
-  shutter.classList.remove('is-firing');
-  void shutter.offsetWidth; // restarts the animation
-  shutter.classList.add('is-firing');
 }
 
 function angleFromPivot(x, y) {
@@ -73,8 +66,7 @@ stage.addEventListener('pointermove', (e) => {
 function release(e) {
   if (!drag || e.pointerId !== drag.id) return;
   if (drag.moved < 8 && e.type === 'pointerup') {
-    // a tap takes a photo and turns the card over
-    takePhoto();
+    // a tap turns the card over, with no flash to hide the turn
     const side = e.clientX < window.innerWidth / 2 ? 1 : -1;
     flipTarget += side * 180;
     if (still) flip.a = flipTarget;
@@ -123,7 +115,12 @@ function step(dt, t) {
 function render() {
   rig.style.transform = `translate3d(0, ${drop.a.toFixed(2)}px, 0) rotate(${swing.a.toFixed(4)}rad)`;
   pendant.style.transform = `rotate(${twist.a.toFixed(4)}rad)`;
-  card.style.transform = `perspective(1400px) rotateX(${pitch.a.toFixed(2)}deg) rotateY(${(clamp(yaw.a, 28) + flip.a).toFixed(2)}deg)`;
+  const turn = clamp(yaw.a, 28) + flip.a;
+  card.style.transform = `perspective(1400px) rotateX(${pitch.a.toFixed(2)}deg) rotateY(${turn.toFixed(2)}deg)`;
+  // some phone browsers ignore backface-visibility, so hide the far side by hand
+  const showBack = Math.cos((turn * Math.PI) / 180) < 0;
+  front.style.visibility = showBack ? 'hidden' : 'visible';
+  back.style.visibility = showBack ? 'visible' : 'hidden';
   // the focus ring turns as the card swings, and the lens sits a little behind it
   lensRing.style.transform = `rotate(${(-swing.a * 90 + (still ? 0 : time * 1.5)).toFixed(2)}deg)`;
   lens.style.transform = `translate3d(${(-yaw.a * 0.4).toFixed(2)}px, ${(pitch.a * 0.4).toFixed(2)}px, 0)`;
