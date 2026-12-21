@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <title>Sujeet Visuals — Photography &amp; Videography</title>
+    <meta name="description" content="Sujeet Visuals. Cinematic photography and videography." />
+    <meta name="theme-color" content="#0d0d0d" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sujeet Visuals" />
+    <meta property="og:description" content="Cinematic photography and videography." />
+    <meta property="og:image" content="/assets/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/assets/og.jpg" />
+
+    <link rel="icon" type="image/png" href="/assets/icon.png" />
+    <link rel="apple-touch-icon" href="/assets/icon.png" />
+    <link rel="preload" as="image" href="/assets/art.jpg" />
+    <link rel="preload" as="image" href="/assets/lens.webp" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="stage">
+      <h1 class="sr-only">Sujeet Visuals — cinematic photography and videography</h1>
+
+      <div class="backdrop" aria-hidden="true">
+        <div class="bokeh"></div>
+        <div class="light"></div>
+        <div class="lens">
+          <img class="lens__body" src="/assets/lens.webp" alt="" draggable="false" />
+          <img class="lens__ring" src="/assets/lens-ring.webp" alt="" draggable="false" />
+        </div>
+        <div class="flare"></div>
+        <div class="vignette"></div>
+        <div class="grain"></div>
+      </div>
+
+      <div class="rig">
+        <div class="strap strap--left" aria-hidden="true">
+          <span>SUJEET VISUALS&emsp;•&emsp;SUJEET VISUALS&emsp;•&emsp;SUJEET VISUALS&emsp;•&emsp;SUJEET VISUALS</span>
+        </div>
+        <div class="strap strap--right" aria-hidden="true">
+          <span>SUJEET VISUALS&emsp;•&emsp;SUJEET VISUALS&emsp;•&emsp;SUJEET VISUALS&emsp;•&emsp;SUJEET VISUALS</span>
+        </div>
+
+        <div class="pendant">
+          <figure class="card">
+            <img
+              class="card__art"
+              src="/assets/art.jpg"
+              width="1292"
+              height="1824"
+              alt="Sujeet in sunglasses holding a phone on a tripod, in front of large yellow Sujeet Visuals lettering"
+              draggable="false"
+              fetchpriority="high"
+            />
+            <figcaption class="card__name">SUJEET VISUALS</figcaption>
+            <span class="card__slot" aria-hidden="true"></span>
+            <span class="card__sheen" aria-hidden="true"></span>
+          </figure>
+
+          <svg class="clip" viewBox="0 0 100 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#55555a" />
+                <stop offset="0.35" stop-color="#f4f4f4" />
+                <stop offset="0.65" stop-color="#9a9a9f" />
+                <stop offset="1" stop-color="#48484d" />
+              </linearGradient>
+              <linearGradient id="black-metal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4a4a4e" />
+                <stop offset="0.45" stop-color="#1c1c1f" />
+                <stop offset="1" stop-color="#0b0b0c" />
+              </linearGradient>
+            </defs>
+            <!-- crimp -->
+            <rect x="18" y="0" width="64" height="24" rx="4" fill="url(#black-metal)" />
+            <rect x="18" y="1.5" width="64" height="1.5" fill="#fff" opacity="0.25" />
+            <circle cx="50" cy="12" r="3.5" fill="url(#steel)" />
+            <!-- eye and swivel -->
+            <circle cx="50" cy="34" r="10" fill="none" stroke="url(#steel)" stroke-width="5.5" />
+            <rect x="41" y="44" width="18" height="12" rx="3" fill="url(#steel)" />
+            <rect x="46" y="55" width="8" height="8" fill="url(#steel)" />
+            <!-- hook through the card slot -->
+            <path
+              d="M50 62 C34 68 35 90 39 101 C43 113 57 113 61 101 C65 90 66 68 50 62 Z"
+              fill="none"
+              stroke="url(#steel)"
+              stroke-width="6.5"
+              stroke-linejoin="round"
+            />
+            <path d="M61 80 L61 100" stroke="#e9e9ec" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="finder" aria-hidden="true">
+        <i class="thirds"></i>
+        <i class="corner corner--tl"></i>
+        <i class="corner corner--tr"></i>
+        <i class="corner corner--bl"></i>
+        <i class="corner corner--br"></i>
+        <span class="finder__rec"><b></b>REC</span>
+        <span class="finder__format">4K · 24P</span>
+        <span class="finder__time">00:00:00:00</span>
+        <span class="finder__battery"><i></i></span>
+        <p class="finder__exposure">
+          <span>1/50</span>
+          <span>F1.4</span>
+          <span class="meter"><i></i></span>
+          <span>ISO 400</span>
+        </p>
+      </div>
+
+      <footer class="title">
+        <p class="title__main">PHOTOGRAPHY <em>&amp;</em> VIDEOGRAPHY</p>
+        <p class="title__sub">CINEMATIC VISUALS</p>
+      </footer>
+      <div class="shutter" aria-hidden="true"></div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
