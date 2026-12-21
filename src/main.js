@@ -17,6 +17,8 @@ const twist = { a: 0, v: 0 }; // card at the clip, radians
 const yaw = { a: still ? 0 : -26, v: 0 }; // degrees
 const pitch = { a: 0, v: 0 }; // degrees
 const drop = { a: still ? 0 : -window.innerHeight, v: 0 }; // px
+const flip = { a: 0, v: 0 }; // degrees, 0 front, 180 back
+let flipTarget = 0;
 
 const look = { x: 0, y: 0 }; // -1..1 from mouse or phone tilt
 let drag = null;
@@ -70,11 +72,12 @@ stage.addEventListener('pointermove', (e) => {
 
 function release(e) {
   if (!drag || e.pointerId !== drag.id) return;
-  if (drag.moved < 8) {
-    // a tap takes a photo and gives the card a small spin
+  if (drag.moved < 8 && e.type === 'pointerup') {
+    // a tap takes a photo and turns the card over
     takePhoto();
     const side = e.clientX < window.innerWidth / 2 ? 1 : -1;
-    yaw.v += side * 140;
+    flipTarget += side * 180;
+    if (still) flip.a = flipTarget;
     swing.v += side * 0.35;
   }
   drag = null;
@@ -112,6 +115,7 @@ function step(dt, t) {
   const yawTarget = drag ? clamp(drag.dx * 0.14, 24) : look.x * 11 + idle - swing.v * 7;
   const pitchTarget = drag ? clamp(-drag.dy * 0.07, 12) : -look.y * 7;
   spring(yaw, yawTarget, 38, 5.5, dt);
+  spring(flip, flipTarget, 70, 12, dt);
   spring(pitch, pitchTarget, 40, 9, dt);
   spring(drop, drag ? clamp(drag.dy * 0.22, 44) : 0, 60, 10, dt);
 }
@@ -119,7 +123,7 @@ function step(dt, t) {
 function render() {
   rig.style.transform = `translate3d(0, ${drop.a.toFixed(2)}px, 0) rotate(${swing.a.toFixed(4)}rad)`;
   pendant.style.transform = `rotate(${twist.a.toFixed(4)}rad)`;
-  card.style.transform = `perspective(1400px) rotateX(${pitch.a.toFixed(2)}deg) rotateY(${clamp(yaw.a, 28).toFixed(2)}deg)`;
+  card.style.transform = `perspective(1400px) rotateX(${pitch.a.toFixed(2)}deg) rotateY(${(clamp(yaw.a, 28) + flip.a).toFixed(2)}deg)`;
   // the focus ring turns as the card swings, and the lens sits a little behind it
   lensRing.style.transform = `rotate(${(-swing.a * 90 + (still ? 0 : time * 1.5)).toFixed(2)}deg)`;
   lens.style.transform = `translate3d(${(-yaw.a * 0.4).toFixed(2)}px, ${(pitch.a * 0.4).toFixed(2)}px, 0)`;
